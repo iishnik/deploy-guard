@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+build/
+dist/
+.pytest_cache/
+
+# Gate state, worktrees, logs
+.deployguard/
+*.log
+
+
+# Local config and secrets
+deployguard.local.toml
+.env
+config.json
+
+# OS
+.DS_Store
