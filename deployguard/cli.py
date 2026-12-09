@@ -74,6 +74,11 @@ def main(argv: list[str] | None = None) -> int:
         print(f"deployguard: {err}", file=sys.stderr)
         return EXIT_USAGE
 
+    for path in args.allow:
+        if path not in manifest["pages"]:
+            print(f"deployguard: warning: --allow {path} is not in the manifest (paths must match exactly, "
+                  f"e.g. /pricing/ not /pricing)", file=sys.stderr)
+
     if args.cmd == "verify":
         rep = verify(args.url, manifest, settings, tuple(args.allow))
         print("\n".join(rep.lines()))

@@ -88,6 +88,15 @@ def test_allow_flag_accepts_intended_change(site, guard, tmp_path):
     assert main(args + ["--allow", "/pricing/"]) == 0
 
 
+def test_allow_unknown_path_warns(site, guard, tmp_path, capsys):
+    live, _ = site("live", PAGES)
+    preview, _ = site("preview", {**PAGES, "pricing/index.html": "<p>Plan: 12</p>"})
+    snap(guard, live, tmp_path / "m.json")
+    args = ["-c", str(guard), "verify", preview, "-m", str(tmp_path / "m.json"), "--allow", "/pricing"]
+    assert main(args) == EXIT_CHANGED          # the slash-less path does not match, so the change is not allowed
+    assert "--allow /pricing is not in the manifest" in capsys.readouterr().err
+
+
 def test_snapshot_refuses_broken_source(site, guard, tmp_path):
     live, _ = site("live", {"index.html": "home"})
     assert main(["-c", str(guard), "snapshot", live, "-o", str(tmp_path / "m.json")]) == EXIT_CHANGED
