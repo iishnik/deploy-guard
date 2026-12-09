@@ -33,7 +33,7 @@ No dependencies beyond Python 3.11.
 
 ```bash
 pip install git+https://github.com/iishnik/deploy-guard
-cp path/to/deploy-guard/examples/guard.toml .          # list your protected pages
+curl -O https://raw.githubusercontent.com/iishnik/deploy-guard/main/examples/guard.toml   # then list your protected pages
 
 deployguard -c guard.toml snapshot https://www.example.com -o guard-manifest.json
 deployguard -c guard.toml verify https://preview-123.example.com -m guard-manifest.json
