@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "deploy-guard"
-version = "0.1.0"
+version = "0.1.1"
 description = "Promote a deployment only after protected pages match a hash manifest; verify live after promotion."
 readme = "README.md"
 license = { text = "MIT" }
